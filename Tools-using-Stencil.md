@@ -1,0 +1,3 @@
+- [QueryKit CLI](https://github.com/QueryKit/querykit-cli) - QueryKit command line tool to produce type-safe accessors for querying Core Data.
+- [SwiftGen](https://github.com/AliSoftware/SwiftGen) - A collection of Swift tools to generate Swift code (enums for your assets, storyboards, Localizable.strings, …)
+- [MotoSwift](https://github.com/Igor-Palaguta/MotoSwift) - Converts Core Data model to Swift
