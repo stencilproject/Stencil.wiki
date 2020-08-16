@@ -6,5 +6,5 @@ To release a new version of Stencil:
 * Update the header in the [CHANGELOG.md](https://github.com/stencilproject/Stencil/blob/master/CHANGELOG.md) to replace "Master" with the version to release
 * Update the version in the [`Stencil.podspec.json`](https://github.com/stencilproject/Stencil/blob/master/Stencil.podspec.json)
   * On line 3 (`"version"`) AND on line 16 (`"tag"`)
-* Push the pod to trunk (`bundle exec pod trunk push`)
+* Push the pod to trunk (`pod trunk push Stencil.podspec.json`)
 * Reset the CHANGELOG with a new, empty "Master" section for the new sprint
