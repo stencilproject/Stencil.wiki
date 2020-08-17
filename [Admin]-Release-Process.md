@@ -26,23 +26,23 @@ Once the PR has been merged into `master`, you need to:
 ```markdown
 ## Master
 
- ### Breaking
+### Breaking
 
- _None_
+_None_
 
- ### Enhancements
+### Enhancements
 
- _None_
+_None_
 
- ### Deprecations
+### Deprecations
 
- _None_
+_None_
 
- ### Bug Fixes
+### Bug Fixes
 
- _None_
+_None_
 
- ### Internal Changes
+### Internal Changes
 
- _None_
+_None_
 ```
