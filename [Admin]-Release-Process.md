@@ -1,48 +1,37 @@
 # Releasing a new version of Stencil
 
-## Preparing the release PR
+## Creating the release PR
 
-Simply run `rake release:new`
+To prepare a new release, simply run `bundle exec rake release:new`.
 
-> This script automates the following actions:
-> 
-> * Create a new `release/x.y.z` branch
-> * Update the version in the [`Stencil.podspec.json`](https://github.com/stencilproject/Stencil/blob/master/Stencil.podspec.json), especially both the `version` AND `source.tag` keys
-> * Update the header in the [CHANGELOG.md](https://github.com/stencilproject/Stencil/blob/master/CHANGELOG.md) to replace "Master" with the version to release
-> * Update the versions in the docs, especially:
->   * [update this line in `conf.py`](https://github.com/stencilproject/Stencil/blob/master/docs/conf.py#L60-L63)
->   * [Update the version about CocoaPods and Carthage instructions in `installation.rst`](https://github.com/stencilproject/Stencil/blob/master/docs/installation.rst)
-> * Lint the podspec (`pod lib lint Stencil.podspec.json`)
-> * Push the changes, and create a PR
+_This will prompt you for the version number to make the release for, then run the `release:start[version]` task which will make all the necessary changes and create the PR._
+
+<details>
+<summary>Details of the actions automated by <tt>release:start[version]</tt></summary>
+ 
+* Create a new `release/{version}` branch
+* Update the version in the [`Stencil.podspec.json`](https://github.com/stencilproject/Stencil/blob/master/Stencil.podspec.json), especially both the `version` AND `source.tag` keys
+* Update the header in the [CHANGELOG.md](https://github.com/stencilproject/Stencil/blob/master/CHANGELOG.md) to replace "Master" with the version to release
+* Update the versions in the docs, especially:
+  * [update this line in `conf.py`](https://github.com/stencilproject/Stencil/blob/master/docs/conf.py#L60-L63)
+  * [Update the version about CocoaPods and Carthage instructions in `installation.rst`](https://github.com/stencilproject/Stencil/blob/master/docs/installation.rst)
+* Lint the podspec (`pod lib lint Stencil.podspec.json`)
+* Push the changes, and create a PR
+
+</details>
 
 ## Finishing the release
 
-Once the PR has been merged into `master`, you need to:
+Once the PR has been merged into `master`, run `bundle exec rake release:finish`.
+
+_This will push the release to trunk, create a GitHub release, then reset the CHANGELOG._
+
+<details>
+<summary>Details of the actions automated by <tt>release:finish</tt></summary>
 
 * Create a tag on the merge commit in `master`
 * Push the pod to trunk (`pod trunk push Stencil.podspec.json`)
-* Reset the CHANGELOG by adding a new, empty "## Master" section like below, and push it to `master`
+* Create a GitHub release, with the first section of the CHANGELOG (= changes for this version) as its body
+* Reset the CHANGELOG by adding a new, empty "## Master" section, and push it to `master`
 
-```markdown
-## Master
-
-### Breaking
-
-_None_
-
-### Enhancements
-
-_None_
-
-### Deprecations
-
-_None_
-
-### Bug Fixes
-
-_None_
-
-### Internal Changes
-
-_None_
-```
+</details>
