@@ -1,5 +1,12 @@
 # Releasing a new version of Stencil
 
+## Prerequisites
+
+To be able to make a release, you need to:
+ * Have GitHub push access to `master` (be a maintainer)
+ * Have your GitHub credentials/token [stored into your `~/.netrc` file](https://github.com/octokit/octokit.rb#using-a-netrc-file)
+ * Be an owner of the pod on CocoaPods' trunk (see `pod trunk info Stencil`)
+
 ## Creating the release PR
 
 To prepare a new release, simply run `bundle exec rake release:new`.
